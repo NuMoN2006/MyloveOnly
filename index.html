@@ -1,90 +1,140 @@
+```html
 <!DOCTYPE html>
 <html lang="tg">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="valentine-confession.css">
-        <title>Love letter</title>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <body>
-        <audio id="backgroundMusic" src="Perfect (Piano Version)   Riyandi Kusuma (1).m4a" loop autoplay preload="auto" playsinline></audio>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        <p class="instruction">Дилро пахш кун</p>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
 
-        <div class="container">
-            <label>
-                <div class="heart">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Love_Heart_SVG.svg">
-                </div>
+    <link rel="stylesheet" href="valentine-confession.css">
 
-                <input id="messageState" type="checkbox" style="display:none"/>
-            </label>
+    <title>Love letter</title>
+</head>
 
-            <div class="message">
-                <h1 class="message-title">Робия</h1>
+<body>
 
-                <p>
-                    <span>
-                        &emsp; Гумон мекунам, ки пай бурдӣ, дар бораи чӣ мехоҳам бо ту суҳбат кунам. Мехостам инро ба ту рӯ ба рӯ гӯям, аммо ту доим суҳбатро ба таъхир мегузорӣ ва мегӯӣ: «Ин нигоҳ дорад, он нигоҳ дорад». Гӯё ту ситораи ҳирфаӣву, ҳама туро пойида истодаанд 😄. Маҷбур шудам, ки бо чунин усул мақсади худро ба ту баён кунам.
-                    </span>
+    <!-- Фоновая музыка -->
+    <audio
+        id="backgroundMusic"
+        src="Perfect (Piano Version)   Riyandi Kusuma (1).m4a"
+        loop
+        autoplay
+        preload="auto"
+        playsinline>
+    </audio>
 
-                    <br><br>
+    <p class="instruction">Дилро пахш кун</p>
 
-                    <span>
-                        &emsp; Ман аввалин бор мешавад, ки ба чунин ҳолат рӯ ба рӯ мешавам ва чунин ҷуръат мекунам. Ту духтари доно, зебо, намедонам, рост мегӯӣ - дурӯғ мегӯӣ, духтарои боҳунар 😄. Хуллас, дар бораи ту 100-ҳо чунин калимаҳоро гуфтан мумкин аст.
-                    </span>
+    <div class="container">
+        <label>
+            <div class="heart">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Love_Heart_SVG.svg" alt="Heart">
+            </div>
 
-                    <br><br>
+            <input id="messageState" type="checkbox" style="display:none"/>
+        </label>
 
-                    <span>
-                        &emsp; Робияхон, ман воқеан аз вақт гузарондан бо ту лаззат мебарам. Барои ман ҷолиб аст, ки ту дар ҳаёти воқеӣ чӣ гунаӣ, чӣ дӯст медорӣ, чӣ орзуҳо дорӣ...✨ Ман мехоҳам бо ту аз наздик шинос шавам.
-                    </span>
+        <div class="message">
+            <h1 class="message-title">Робия</h1>
 
-                    <br><br>
+            <p>
+                <span>
+                    &emsp; Гумон мекунам, ки пай бурдӣ, дар бораи чӣ мехоҳам бо ту суҳбат кунам. Мехостам инро ба ту рӯ ба рӯ гӯям, аммо ту доим суҳбатро ба таъхир мегузорӣ ва мегӯӣ: «Ин нигоҳ дорад, он нигоҳ дорад». Гӯё ту ситораи ҳирфаӣву, ҳама туро пойида истодаанд 😄. Маҷбур шудам, ки бо чунин усул мақсади худро ба ту баён кунам.
+                </span>
 
-                    <span class="question-prompt">
-                        <span>Чӣ фикр дорӣ 💭</span>
-                        <button class="question-button" id="questionButton" type="button">Савол</button>
-                    </span>
-                </p>
+                <br><br>
 
-                <br>
+                <span>
+                    &emsp; Ман аввалин бор мешавад, ки ба чунин ҳолат рӯ ба рӯ мешавам ва чунин ҷуръат мекунам. Ту духтари доно, зебо, намедонам, рост мегӯӣ - дурӯғ мегӯӣ, духтарои боҳунар 😄. Хуллас, дар бораи ту 100-ҳо чунин калимаҳоро гуфтан мумкин аст.
+                </span>
 
-                <div class="sincere">
-                    <p>Нуъмон</p>
-                </div>
+                <br><br>
+
+                <span>
+                    &emsp; Робияхон, ман воқеан аз вақт гузарондан бо ту лаззат мебарам. Барои ман ҷолиб аст, ки ту дар ҳаёти воқеӣ чӣ гунаӣ, чӣ дӯст медорӣ, чӣ орзуҳо дорӣ...✨ Ман мехоҳам бо ту аз наздик шинос шавам.
+                </span>
+
+                <br><br>
+
+                <span class="question-prompt">
+                    <span>Чӣ фикр дорӣ 💭</span>
+                    <button class="question-button" id="questionButton" type="button">Савол</button>
+                </span>
+            </p>
+
+            <br>
+
+            <div class="sincere">
+                <p>Нуъмон</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="question-project" id="questionProject" aria-label="Савол" hidden>
+
+        <button class="question-back" id="questionBack" type="button">Бозгашт</button>
+
+        <div class="question-card" id="questionCard">
+            <div class="question-heart" aria-hidden="true">♥</div>
+
+            <h2 class="question-title">Розӣ ҳастӣ?</h2>
+
+            <div class="answer-buttons">
+                <button class="answer-button yes-button" id="yesButton" type="button">Ҳо</button>
+                <button class="answer-button no-button" id="noButton" type="button">Не</button>
             </div>
         </div>
 
-        <section class="question-project" id="questionProject" aria-label="Савол" hidden>
-            <button class="question-back" id="questionBack" type="button">Бозгашт</button>
+        <div class="answer-loader" id="answerLoader" aria-label="Интизор шавед" hidden>
+            <div class="loader-heart">♥</div>
+        </div>
 
-            <div class="question-card" id="questionCard">
-                <div class="question-heart" aria-hidden="true">♥</div>
+        <div class="answer-result" id="answerResult" hidden>
+            <video class="result-video" id="resultVideo" src="cute love gif.mp4" loop playsinline></video>
+            <h2>Ма медонистум! 😍</h2>
+        </div>
 
-                <h2 class="question-title">Розӣ ҳастӣ?</h2>
+    </section>
 
-                <div class="answer-buttons">
-                    <button class="answer-button yes-button" id="yesButton" type="button">Ҳо</button>
-                    <button class="answer-button no-button" id="noButton" type="button">Не</button>
-                </div>
-            </div>
+    <!-- Запуск музыки -->
+    <script>
+        const music = document.getElementById("backgroundMusic");
 
-            <div class="answer-loader" id="answerLoader" aria-label="Интизор шавед" hidden>
-                <div class="loader-heart">♥</div>
-            </div>
+        // Громкость музыки
+        music.volume = 0.5;
 
-            <div class="answer-result" id="answerResult" hidden>
-                <video class="result-video" id="resultVideo" src="cute love gif.mp4" loop playsinline></video>
-                <h2>Ма медонистум! 😍</h2>
-            </div>
-        </section>
+        // Пробуем включить музыку сразу при загрузке сайта
+        function playBackgroundMusic() {
+            music.play().catch(() => {
+                console.log("Ожидаем первого касания экрана.");
+            });
+        }
 
-        <script defer src="valentine-confession.js"></script>
-    </body>
+        playBackgroundMusic();
+
+        // Если браузер заблокировал autoplay,
+        // запускаем музыку при первом касании экрана
+        function startMusicOnInteraction() {
+            music.play().then(() => {
+                document.removeEventListener("pointerdown", startMusicOnInteraction);
+                document.removeEventListener("touchstart", startMusicOnInteraction);
+                document.removeEventListener("click", startMusicOnInteraction);
+            }).catch(() => {
+                console.log("Браузер пока не разрешил воспроизведение.");
+            });
+        }
+
+        document.addEventListener("pointerdown", startMusicOnInteraction);
+        document.addEventListener("touchstart", startMusicOnInteraction);
+        document.addEventListener("click", startMusicOnInteraction);
+    </script>
+
+    <script defer src="valentine-confession.js"></script>
+
+</body>
 </html>
 ```
