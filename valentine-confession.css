@@ -1,10 +1,16 @@
+```css
 * {
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
 h1,
 p {
-    font-family: "Quicksand";
+    font-family: "Quicksand", sans-serif;
     font-optical-sizing: auto;
 }
 
@@ -13,10 +19,14 @@ h1 {
 }
 
 body {
-    margin: 0px;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
 }
 
-.instruction{
+/* Подсказка */
+
+.instruction {
     position: absolute;
     z-index: 2;
     margin: 0;
@@ -68,26 +78,20 @@ body {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .instruction,
-    .instruction::after {
-        animation: none;
-    }
-
-    .instruction.is-hidden {
-        opacity: 0;
-        visibility: hidden;
-    }
-}
+/* Основной экран */
 
 .container {
     position: relative;
     width: 100%;
     height: 100vh;
+    height: 100svh;
+    min-height: 500px;
     overflow: hidden;
     background-color: #fce4ec;
     transition: background-color 2s;
 }
+
+/* Сердце */
 
 .heart {
     position: absolute;
@@ -98,12 +102,13 @@ body {
     transition: transform 2s;
     z-index: 1;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .heart > img {
+    display: block;
     width: 50px;
     height: auto;
-
     animation-name: beat;
     animation-duration: 2s;
     animation-timing-function: ease-in-out;
@@ -111,14 +116,16 @@ body {
     animation-play-state: running;
 }
 
+/* Письмо */
+
 .message {
     padding: 25px;
     background-color: #eee;
     font-family: "Dancing Script", cursive;
-  font-optical-sizing: auto;
-    font-size: clamp(16px, 10vw, 17px);
+    font-optical-sizing: auto;
+    font-size: clamp(16px, 4vw, 17px);
     text-align: justify;
-    line-height: 1.5em;
+    line-height: 1.6em;
     width: 80%;
     max-width: 550px;
     height: 78%;
@@ -133,28 +140,39 @@ body {
     animation-timing-function: linear;
     animation-play-state: paused;
     animation-fill-mode: forwards;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+
+    box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.19),
+        0 6px 6px rgba(0, 0, 0, 0.23);
+
     border-radius: 5px;
-    overflow: scroll;
+    overflow-y: auto;
+    overflow-x: hidden;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.message::-webkit-scrollbar {
+    display: none;
 }
 
 .message .message-title {
     margin: 0 0 16px;
-    font-family: Cinzel, serif;
-    font-size: 40px;
+    font-family: "Cinzel", serif;
+    font-size: clamp(28px, 7vw, 40px);
     font-weight: 200;
     letter-spacing: 1.2px;
 }
- 
-.message .sincere{
+
+.message .sincere {
     text-align: left;
     font-family: "Cinzel", serif;
     font-size: 14px;
     line-height: 1.2em;
 }
 
-.message .sincere p{
+.message .sincere p {
     margin: 0;
 }
 
@@ -164,12 +182,15 @@ body {
     color: #ad1457;
 }
 
+/* Кнопка вопроса */
+
 .question-prompt {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     text-align: left;
+    flex-wrap: wrap;
 }
 
 .question-button,
@@ -183,6 +204,8 @@ body {
     font: inherit;
     font-weight: 700;
     padding: 8px 18px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 .question-button:hover,
@@ -191,14 +214,22 @@ body {
     background: #c2185b;
 }
 
+/* Экран с вопросом */
+
 .question-project {
     position: fixed;
     inset: 0;
     z-index: 5;
     display: grid;
     place-items: center;
-    overflow: auto;
-    padding: 64px 20px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding:
+        calc(64px + env(safe-area-inset-top))
+        20px
+        calc(24px + env(safe-area-inset-bottom));
+
     background: #ffe6e9;
     color: #5c2032;
     font-family: "Quicksand", sans-serif;
@@ -213,8 +244,8 @@ body {
 
 .question-back {
     position: absolute;
-    top: 16px;
-    left: 16px;
+    top: calc(16px + env(safe-area-inset-top));
+    left: calc(16px + env(safe-area-inset-left));
     padding: 10px 18px;
 }
 
@@ -224,10 +255,12 @@ body {
     text-align: center;
 }
 
+/* Сердце на экране вопроса */
+
 .question-heart {
     margin-bottom: 20px;
     color: #e91e63;
-    font-size: 96px;
+    font-size: clamp(70px, 20vw, 96px);
     line-height: 1;
     animation: beat 1.2s ease-in-out infinite;
 }
@@ -237,6 +270,8 @@ body {
     margin: 0 0 28px;
     font-size: clamp(2rem, 8vw, 3.5rem);
 }
+
+/* Кнопки ответа */
 
 .answer-buttons {
     position: relative;
@@ -263,6 +298,8 @@ body {
     left: calc(50% + 20px);
 }
 
+/* Загрузка ответа */
+
 .answer-loader {
     color: #e91e63;
     font-size: 100px;
@@ -271,6 +308,8 @@ body {
 .loader-heart {
     animation: beat 0.8s ease-in-out infinite;
 }
+
+/* Финальное видео */
 
 .result-video {
     display: block;
@@ -281,25 +320,33 @@ body {
     object-fit: contain;
 }
 
+/* Анимации */
+
 @keyframes beat {
     0% {
         width: 50px;
     }
+
     25% {
         width: 58px;
     }
+
     30% {
         width: 50px;
     }
+
     50% {
         width: 45px;
     }
+
     60% {
         width: 50px;
     }
+
     75% {
         width: 58px;
     }
+
     100% {
         width: 50px;
     }
@@ -307,24 +354,28 @@ body {
 
 @keyframes openmsg {
     0% {
-        height: 0px;
-        padding: 0px 20px;
+        height: 0;
+        padding: 0 20px;
     }
+
     100% {
         height: 75%;
-        padding: 20px 20px;
+        padding: 20px;
     }
 }
 
 @keyframes heartMove {
     0% {
-        top: 50%
+        top: 50%;
     }
+
     100% {
         top: 85%;
         transform: translate(-50%, 0);
     }
 }
+
+/* Состояния письма */
 
 .openNor {
     animation-direction: normal;
@@ -341,8 +392,8 @@ body {
 }
 
 .closed {
-    height: 0px;
-    padding: 0px 20px;
+    height: 0;
+    padding: 0 20px;
 }
 
 .bottom {
@@ -378,3 +429,96 @@ body {
     top: 85%;
     transform: translate(-50%, 0);
 }
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    .container {
+        min-height: 100svh;
+    }
+
+    .instruction {
+        top: 35%;
+        font-size: 1.2rem;
+    }
+
+    .message {
+        width: 90%;
+        height: 78%;
+        padding: 20px;
+        font-size: 16px;
+        line-height: 1.55em;
+    }
+
+    .message .message-title {
+        font-size: 30px;
+    }
+
+    .question-prompt {
+        gap: 12px;
+    }
+
+    .question-button {
+        padding: 10px 20px;
+    }
+
+    .question-back {
+        font-size: 14px;
+    }
+
+    .answer-button {
+        min-width: 90px;
+        font-size: 1rem;
+    }
+
+    .yes-button {
+        left: calc(50% - 110px);
+    }
+
+    .no-button {
+        left: calc(50% + 10px);
+    }
+
+    .result-video {
+        max-height: 45vh;
+    }
+}
+
+/* Маленькие телефоны */
+
+@media (max-width: 360px) {
+
+    .message {
+        width: 94%;
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    .message .message-title {
+        font-size: 27px;
+    }
+
+    .instruction {
+        font-size: 1.1rem;
+    }
+}
+
+/* Уменьшение анимации по настройкам устройства */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instruction,
+    .instruction::after,
+    .heart > img,
+    .question-heart,
+    .loader-heart {
+        animation: none;
+    }
+
+    .instruction.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+```
